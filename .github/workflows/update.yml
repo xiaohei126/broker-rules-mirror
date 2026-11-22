@@ -2,35 +2,93 @@ name: Update Broker Rules
 
 on:
   schedule:
-    - cron: '30 20 * * *'
-  workflow_dispatch: {}
+    - cron: '30 20 * * *'   # 每日同步
+    - cron: '0 3 * * 1'     # 每周一：停更监控
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '允许规则数量下降（人工确认后使用）'
+        type: boolean
+        default: false
+
+concurrency:
+  group: broker-rules-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
-  update:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '30 20 * * *')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
-      - name: Split upstream rules
-        run: python scripts/split.py
-
-      - name: Commit and push if changed
+      - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add rule/domain.yaml rule/ip.yaml rule/domain.list rule/ip.list
-          if git diff --staged --quiet; then
-            echo "No changes."
-          else
-            git commit -m "chore: auto update rules $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git push
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync rules
+        run: python3 scripts/split.py ${{ inputs.force && '--force' || '' }}
+
+      - name: Validate outputs
+        run: python3 scripts/validate.py
+
+      - name: Commit and push rules
+        run: |
+          set -euo pipefail
+          git add rule/domain.yaml rule/ip.yaml rule/domain.list rule/ip.list rule/upstream.json
+          if git diff --cached --quiet; then
+            echo "规则无变化"
+            exit 0
           fi
+          updated=$(python3 -c "import json;print(json.load(open('rule/upstream.json'))['updated'])")
+          git commit -m "chore: sync broker rules ${updated}"
+          git push || { git pull --rebase origin main; git push; }
+
+      - name: Keepalive heartbeat
+        if: always()
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          last=$(git log -1 --format=%ct FETCH_HEAD)
+          age_days=$(( ( $(date +%s) - last ) / 86400 ))
+          echo "距默认分支上次提交 ${age_days} 天"
+          if [ "${age_days}" -lt 35 ]; then
+            exit 0
+          fi
+          date -u +%Y-%m-%dT%H:%M:%SZ > rule/.last-check
+          git add rule/.last-check
+          git commit -m "chore: keepalive $(date -u +%Y-%m-%d)"
+          git push || { git pull --rebase origin main; git push; }
+
+  watch:
+    if: github.event.schedule == '0 3 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Check upstream staleness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/watch_upstream.py
