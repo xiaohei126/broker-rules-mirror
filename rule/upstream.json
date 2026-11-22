@@ -1,0 +1,17 @@
+{
+  "commit": "88f05d3e0141fbadc47663ccdd7a1efe67c0d83a",
+  "counts": {
+    "domain": 8,
+    "domain_keyword": 0,
+    "domain_suffix": 91,
+    "ip": 63
+  },
+  "sha256": {
+    "rule/domain.list": "2840c5e5e6c6d19ca2ea14392a29515a5fa526b22ae60b5c81901a4312c6238b",
+    "rule/domain.yaml": "cc816a986b361cab2de9eca83a52aa4ffe556924198f983c993c702d775361c9",
+    "rule/ip.list": "d62c8a4c49eb304573d5b3878fb462593f856f9b025e4b2869e40369c829795e",
+    "rule/ip.yaml": "cb849362d536126956f6e2bceb6f4586921af8e85fe71d57a0f0f4a76b465384"
+  },
+  "updated": "2026-09-22",
+  "upstream": "forecho/broker-rules"
+}

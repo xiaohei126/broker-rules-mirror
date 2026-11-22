@@ -1,3 +1,6 @@
+# source: forecho/broker-rules@88f05d3e0141fbadc47663ccdd7a1efe67c0d83a
+# upstream-updated: 2026-09-22
+# modified: xiaohei126/broker-rules-mirror (split/dedupe, 2026-11-22), AGPL-3.0
 IP-CIDR,1.14.242.0/23,no-resolve
 IP-CIDR,1.15.158.0/24,no-resolve
 IP-CIDR,101.32.198.0/24,no-resolve
