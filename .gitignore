@@ -1,1 +1,2 @@
 rule/.tmp-*
+__pycache__/
