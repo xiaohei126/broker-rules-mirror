@@ -1,5 +1,5 @@
-# source: forecho/broker-rules@88f05d3e0141fbadc47663ccdd7a1efe67c0d83a
-# upstream-updated: 2026-09-22
+# source: forecho/broker-rules@8a4d1a8af0fa801a019a7148d46f980616cb32cd
+# upstream-updated: 2026-12-14
 # modified: xiaohei126/broker-rules-mirror (split/dedupe, 2026-11-22), AGPL-3.0
 IP-CIDR,1.14.242.0/23,no-resolve
 IP-CIDR,1.15.158.0/24,no-resolve
@@ -23,6 +23,7 @@ IP-CIDR,129.226.111.0/24,no-resolve
 IP-CIDR,129.226.79.0/24,no-resolve
 IP-CIDR,14.152.91.0/24,no-resolve
 IP-CIDR,162.14.10.0/24,no-resolve
+IP-CIDR,162.93.0.0/16,no-resolve
 IP-CIDR,170.106.201.0/24,no-resolve
 IP-CIDR,170.106.48.0/23,no-resolve
 IP-CIDR,170.106.62.0/24,no-resolve

@@ -1,17 +1,17 @@
 {
-  "commit": "88f05d3e0141fbadc47663ccdd7a1efe67c0d83a",
+  "commit": "8a4d1a8af0fa801a019a7148d46f980616cb32cd",
   "counts": {
     "domain": 8,
     "domain_keyword": 0,
-    "domain_suffix": 91,
-    "ip": 63
+    "domain_suffix": 102,
+    "ip": 64
   },
   "sha256": {
-    "rule/domain.list": "2840c5e5e6c6d19ca2ea14392a29515a5fa526b22ae60b5c81901a4312c6238b",
-    "rule/domain.yaml": "cc816a986b361cab2de9eca83a52aa4ffe556924198f983c993c702d775361c9",
-    "rule/ip.list": "d62c8a4c49eb304573d5b3878fb462593f856f9b025e4b2869e40369c829795e",
-    "rule/ip.yaml": "cb849362d536126956f6e2bceb6f4586921af8e85fe71d57a0f0f4a76b465384"
+    "rule/domain.list": "ed85143def601f2af07159f9de9e67db71968d4b33052d15b40f7919c679d6c2",
+    "rule/domain.yaml": "0f87271de919e4ac2dc19a0d02feabb117319092654015f9d97733d2be132487",
+    "rule/ip.list": "4fc6d1279532130e22f0ff372d4a4f1875ba34152a5c10b8556de495fcaeb5d0",
+    "rule/ip.yaml": "5fcb8c9064708544d9db35601855fcff2d8b88f6ffa8782d66b70f470f2cbde9"
   },
-  "updated": "2026-09-22",
+  "updated": "2026-12-14",
   "upstream": "forecho/broker-rules"
 }

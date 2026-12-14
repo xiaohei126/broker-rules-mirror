@@ -1,5 +1,5 @@
-# source: forecho/broker-rules@88f05d3e0141fbadc47663ccdd7a1efe67c0d83a
-# upstream-updated: 2026-09-22
+# source: forecho/broker-rules@8a4d1a8af0fa801a019a7148d46f980616cb32cd
+# upstream-updated: 2026-12-14
 # modified: xiaohei126/broker-rules-mirror (split/dedupe, 2026-11-22), AGPL-3.0
 DOMAIN,cg.play-analytics.com
 DOMAIN,collect.us.moomoocrypto.com
@@ -10,6 +10,7 @@ DOMAIN,openapi.longbridge.cn
 DOMAIN,shortconnv6.im.qcloud.com
 DOMAIN,tradingview-user-uploads.b-cdn.net
 DOMAIN-SUFFIX,9oju31.launches.appsflyersdk.com
+DOMAIN-SUFFIX,aboutschwab.com
 DOMAIN-SUFFIX,fosunwealth.com
 DOMAIN-SUFFIX,fotechwealth.com
 DOMAIN-SUFFIX,ftesop.com
@@ -77,12 +78,22 @@ DOMAIN-SUFFIX,schwab.co.uk
 DOMAIN-SUFFIX,schwab.com
 DOMAIN-SUFFIX,schwab.com.cn
 DOMAIN-SUFFIX,schwab.com.hk
+DOMAIN-SUFFIX,schwabapi.com
+DOMAIN-SUFFIX,schwabassetmanagement.com
+DOMAIN-SUFFIX,schwabbank.com
+DOMAIN-SUFFIX,schwabcdn.com
+DOMAIN-SUFFIX,schwabfunds.com
+DOMAIN-SUFFIX,schwabinstitutional.com
+DOMAIN-SUFFIX,schwabmoneywise.com
+DOMAIN-SUFFIX,schwabrt.com
 DOMAIN-SUFFIX,sgqt0j.launches.appsflyersdk.com
 DOMAIN-SUFFIX,shortconn.im.qcloud.com
 DOMAIN-SUFFIX,skytigris.cn
 DOMAIN-SUFFIX,snowball-x.com
 DOMAIN-SUFFIX,snowballfinance.com
 DOMAIN-SUFFIX,snowballsecurities.com
+DOMAIN-SUFFIX,tdameritrade.com
+DOMAIN-SUFFIX,thinkorswim.com
 DOMAIN-SUFFIX,tigerbbs.cn
 DOMAIN-SUFFIX,tigerbbs.com
 DOMAIN-SUFFIX,tigerbrokers.com
